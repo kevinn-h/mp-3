@@ -2,6 +2,7 @@ import tkinter as tk
 
 player = tk.Tk()
 player.title("Mp3 Player")
+player.geometry("400x200")
 
 
 
