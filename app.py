@@ -1,4 +1,7 @@
 import tkinter as tk
+import pygame
+import threading
+import time
 
 player = tk.Tk()
 player.title("Mp3 Player")
@@ -12,3 +15,8 @@ tk.Label(player, text="Bottom", bg="red").pack(fill="x")
 
 player.mainloop()
 
+
+def playmusic(Mp3File):
+    pygame.mixer.init()
+    pygame.mixer.music.load(Mp3File)
+    
