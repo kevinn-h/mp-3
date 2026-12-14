@@ -4,6 +4,21 @@ import tkinter as tk
 pygame.init()
 pygame.mixer.init()
 
+songs = [
+    {
+        "song_name": "Croissant song", "song_file":"croissant song.mp3", "image_file":"croissant.png"},
+    {"song_name":"fall", "song_file":"fall (ft. kasane teto).mp3", "image_file":"kasane-teto.png"},
+    {"song_name":"Deadlock", "song_file":"Song For Wemmbu _ DEADLOCK.mp3", "image_file":"Deadlock.png"}
+]
+
+def play(song_file, song_name, image_file):
+    pygame.mixer.music.load(song_file)
+    pygame.mixer.music.play()
+    now_playing.config(text="Now playing: " + song_name)
+    img = tk.PhotoImage(file=image_file)
+    album_art.config(image=img)
+    album_art.image = img
+
 kevonn = tk.Tk()
 kevonn.title("Phonkify")
 kevonn.geometry("330x560")
@@ -21,30 +36,16 @@ now_playing = tk.Label(
 )
 now_playing.pack(pady=15)
 
-def play(song_file, song_name, image_file):
-    pygame.mixer.music.load(song_file)
-    pygame.mixer.music.play()
-    now_playing.config(text="Now playing: " + song_name)
-    img = tk.PhotoImage(file=image_file)
-    album_art.config(image=img)
-    album_art.image = img
-
-songs = [
-    ("Croissant song", "croissant song.mp3", "croissant.png"),
-    ("fall", "fall (ft. kasane teto).mp3", "kasane-teto.png"),
-    ("Deadlock", "Song For Wemmbu _ DEADLOCK.mp3", "Deadlock.png")
-]
-
-for name, file, image in songs:
+for song in songs:
     tk.Button(
         kevonn,
-        text=name,
+        text=song["song_name"],
         width=25,
         bg="#1DB954",
         fg="black",
         relief="flat",
         font=("Arial", 11, "bold"),
-        command=lambda f=file, n=name, i=image: play(f, n, i)
+        command=lambda f=song["song_file"], n=song["song_name"], i=song["image_file"]: play(f, n, i)
     ).pack(pady=10)
 
 kevonn.mainloop()
