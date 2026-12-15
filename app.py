@@ -8,7 +8,8 @@ songs = [
     {
         "song_name": "Croissant song", "song_file":"croissant song.mp3", "image_file":"croissant.png"},
     {"song_name":"fall", "song_file":"fall (ft. kasane teto).mp3", "image_file":"kasane-teto.png"},
-    {"song_name":"Deadlock", "song_file":"Song For Wemmbu _ DEADLOCK.mp3", "image_file":"Deadlock.png"}
+    {"song_name":"Deadlock", "song_file":"Song For Wemmbu _ DEADLOCK.mp3", "image_file":"Deadlock.png"},
+    {"song_name": "BRILLIANT!!!", "song_file":"witty.mp3", "image_file": "witty.png"},
 ]
 
 def play(song_file, song_name, image_file):
