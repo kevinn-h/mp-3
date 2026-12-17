@@ -44,7 +44,7 @@ for song in songs:
         width=25,
         bg="#1DB954",
         fg="black",
-        relief="flat",
+        relief="groove",
         font=("Arial", 11, "bold"),
         command=lambda f=song["song_file"], n=song["song_name"], i=song["image_file"]: play(f, n, i)
     ).pack(pady=10)
