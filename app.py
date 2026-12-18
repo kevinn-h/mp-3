@@ -40,13 +40,14 @@ now_playing.pack(pady=15)
 for song in songs:
     tk.Button(
         kevonn,
+        
         text=song["song_name"],
         width=25,
         bg="#1DB954",
         fg="black",
-        relief="groove",
+        relief="raised",
         font=("Arial", 11, "bold"),
         command=lambda f=song["song_file"], n=song["song_name"], i=song["image_file"]: play(f, n, i)
-    ).pack(pady=10)
+    ).pack(padx= 10,pady=10, anchor= "center")
 
 kevonn.mainloop()
